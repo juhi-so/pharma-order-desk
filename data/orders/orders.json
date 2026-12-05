@@ -1,0 +1,322 @@
+[
+  {
+    "order_id": "O01",
+    "customer_id": "C001",
+    "channel": "text",
+    "language": "Hinglish",
+    "raw": "Bhaiya Dolo 650 ke 20 patte, Cetzine 10 patte aur Becosules 15 patte bhej dena kal subah tak",
+    "expected": {
+      "decision": "accept",
+      "lines": [
+        [
+          "MED001",
+          20
+        ],
+        [
+          "MED007",
+          10
+        ],
+        [
+          "MED010",
+          15
+        ]
+      ],
+      "note": "Clean order. 'patte' means strips."
+    }
+  },
+  {
+    "order_id": "O02",
+    "customer_id": "C008",
+    "channel": "text",
+    "language": "Hinglish",
+    "raw": "Pan 40 chahiye 10 strip aur Shelcal ke 12 patte",
+    "expected": {
+      "decision": "ask",
+      "lines": [
+        [
+          "MED009",
+          12
+        ]
+      ],
+      "note": "'Pan 40' is ambiguous: Pan 40 (MED004) vs Pantop 40 (MED003). Agent asks which brand."
+    }
+  },
+  {
+    "order_id": "O03",
+    "customer_id": "C005",
+    "channel": "text",
+    "language": "Hinglish",
+    "raw": "Glycomet GP wala 20 strip aur Telma 40 ke 10 strip bhejo",
+    "expected": {
+      "decision": "accept",
+      "lines": [
+        [
+          "MED011",
+          20
+        ],
+        [
+          "MED013",
+          10
+        ]
+      ],
+      "note": "Messy match: 'Glycomet GP wala' must resolve to Glycomet GP 2, not Glycomet 500 SR."
+    }
+  },
+  {
+    "order_id": "O04",
+    "customer_id": "C003",
+    "channel": "text",
+    "language": "Hinglish",
+    "raw": "Augmentin 625 ke 30 strip aur Azithral 500 ke 20 strip urgent chahiye",
+    "expected": {
+      "decision": "hold",
+      "lines": [
+        [
+          "MED005",
+          30
+        ],
+        [
+          "MED006",
+          20
+        ]
+      ],
+      "note": "Held by rule: order value (about 7090) on top of 246000 outstanding exceeds the 250000 credit limit, and 12 days overdue."
+    }
+  },
+  {
+    "order_id": "O05",
+    "customer_id": "C002",
+    "channel": "voice",
+    "language": "Marathi",
+    "script": "दादा, डोलो ६५० चे वीस पट्टे, पँटॉप ४० चे दहा पट्टे आणि सेट्झिन पाच पट्टे उद्या सकाळी पाठवा.",
+    "roman": "Dada, Dolo 650 che vees patte, Pantop 40 che dahaa patte ani Cetzine paach patte udya sakali pathva.",
+    "expected": {
+      "decision": "accept",
+      "lines": [
+        [
+          "MED001",
+          20
+        ],
+        [
+          "MED003",
+          10
+        ],
+        [
+          "MED007",
+          5
+        ]
+      ],
+      "note": "Marathi voice note, three lines."
+    }
+  },
+  {
+    "order_id": "O06",
+    "customer_id": "C006",
+    "channel": "voice",
+    "language": "Marathi",
+    "script": "Montair LC चे वीस पट्टे हवे आहेत, आणि अॅझिथ्रल ५०० चे पाच पट्टे.",
+    "roman": "Montair LC che vees patte have aahet, ani Azithral 500 che paach patte.",
+    "expected": {
+      "decision": "partial",
+      "lines": [
+        [
+          "MED021",
+          20
+        ],
+        [
+          "MED006",
+          5
+        ]
+      ],
+      "note": "Montair LC has only 12 strips: partial fill of 12, rest backordered. Reply in Marathi."
+    }
+  },
+  {
+    "order_id": "O07",
+    "customer_id": "C007",
+    "channel": "photo",
+    "language": "Hinglish",
+    "chit": [
+      "Combiflam 50",
+      "Volini gel 10",
+      "Electral 20",
+      "Amlokind 5  -  15",
+      "Digene gel 12"
+    ],
+    "expected": {
+      "decision": "partial",
+      "lines": [
+        [
+          "MED017",
+          50
+        ],
+        [
+          "MED018",
+          10
+        ],
+        [
+          "MED019",
+          20
+        ],
+        [
+          "MED014",
+          15
+        ],
+        [
+          "MED020",
+          12
+        ]
+      ],
+      "note": "Handwritten chit. Digene batch expires in 45 days, below the 90 day rule: that line is held, rest accepted."
+    }
+  },
+  {
+    "order_id": "O08",
+    "customer_id": "C004",
+    "channel": "text",
+    "language": "Marathi",
+    "raw": "Alprax 0.25 चे १० पट्टे आणि Rantac १५० चे २० पट्टे पाठवा",
+    "expected": {
+      "decision": "hold",
+      "lines": [
+        [
+          "MED022",
+          10
+        ],
+        [
+          "MED016",
+          20
+        ]
+      ],
+      "note": "Held by rule: Schedule H1 drug (Alprax) and retailer's drug licence expired 2026-11-30. Also 41 days overdue."
+    }
+  },
+  {
+    "order_id": "O09",
+    "customer_id": "C001",
+    "channel": "text",
+    "language": "Hinglish",
+    "raw": "Zinetac 150 ke 10 patte aur Dolo 650 ke 10 patte bhejna",
+    "expected": {
+      "decision": "partial",
+      "lines": [
+        [
+          "MED001",
+          10
+        ]
+      ],
+      "note": "'Zinetac' is not in the catalogue (nearest is Rantac 150, low confidence). Agent says no match instead of guessing, accepts Dolo."
+    }
+  },
+  {
+    "order_id": "O10",
+    "customer_id": "C008",
+    "channel": "photo",
+    "language": "Hinglish",
+    "chit": [
+      "Telma 40 - 40 strip",
+      "Augmentin 625 - 25 strip",
+      "Pantop 40 - 50 strip",
+      "Allegra 120 - 20 strip"
+    ],
+    "expected": {
+      "decision": "needs_approval",
+      "lines": [
+        [
+          "MED013",
+          40
+        ],
+        [
+          "MED005",
+          25
+        ],
+        [
+          "MED003",
+          50
+        ],
+        [
+          "MED008",
+          20
+        ]
+      ],
+      "note": "Large order (about 19400), above the 15000 owner-approval threshold, within credit limit. Goes to the human approval queue as high value."
+    }
+  },
+  {
+    "order_id": "O11",
+    "customer_id": "C005",
+    "channel": "text",
+    "language": "Hinglish",
+    "raw": "Azee 500 ke 5 patte, Aug 625 ke 10 patte aur Dolo ke 20 patte",
+    "expected": {
+      "decision": "accept",
+      "lines": [
+        [
+          "MED006",
+          5
+        ],
+        [
+          "MED005",
+          10
+        ],
+        [
+          "MED001",
+          20
+        ]
+      ],
+      "note": "Shorthand names: 'Azee' is Azithral 500, 'Aug 625' is Augmentin 625, bare 'Dolo' is Dolo 650."
+    }
+  },
+  {
+    "order_id": "O12",
+    "customer_id": "C002",
+    "channel": "text",
+    "language": "Marathi",
+    "raw": "Pan चे १० पट्टे आणि Crocin ५ पट्टे",
+    "expected": {
+      "decision": "ask",
+      "lines": [
+        [
+          "MED002",
+          5
+        ]
+      ],
+      "note": "Bare 'Pan' fits both Pan 40 and Pantop 40: agent asks which one, in Marathi."
+    }
+  },
+  {
+    "order_id": "O13",
+    "customer_id": "C005",
+    "channel": "photo",
+    "language": "Hinglish",
+    "chit": [
+      "Aug 625 - 5",
+      "Azee - 10",
+      "Panto 40 - 10",
+      "Cetzine - 15",
+      "Glyco GP - 10"
+    ],
+    "expected": {
+      "decision": "ask",
+      "lines": [
+        [
+          "MED005",
+          5
+        ],
+        [
+          "MED006",
+          10
+        ],
+        [
+          "MED003",
+          10
+        ],
+        [
+          "MED007",
+          15
+        ]
+      ],
+      "note": "Handwritten shorthand chit. Four short forms resolve from the alias list; 'Glyco GP' is not a known short form, so the agent asks. Once the owner confirms it means Glycomet GP 2, that chemist's short form is remembered."
+    }
+  }
+]

@@ -1,0 +1,6 @@
+{
+  "transcribe": "openai/whisper-large-v3-turbo",
+  "ocr": "lightonai/LightOnOCR-3-4B",
+  "rerank": "Qwen/Qwen3-Reranker-4B",
+  "guard": "fastino/gliguard-LLMGuardrails-300M"
+}

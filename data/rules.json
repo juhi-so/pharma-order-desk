@@ -1,0 +1,18 @@
+{
+  "min_shelf_life_days": 90,
+  "credit": {
+    "hold_if_over_limit": true,
+    "hold_if_max_days_overdue_gt": 30,
+    "needs_approval_if_order_value_gt": 15000
+  },
+  "licence": {
+    "hold_if_licence_expired": true,
+    "schedule_h1_needs_valid_licence": true
+  },
+  "match": {
+    "auto_accept_confidence": 0.85,
+    "ask_below_confidence": 0.85,
+    "no_match_below": 0.4
+  },
+  "approval": "Any order that commits credit goes to a human approval queue."
+}

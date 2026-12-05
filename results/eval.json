@@ -1,0 +1,74 @@
+[
+  {
+    "order_id": "O07",
+    "customer_id": "C007",
+    "decision": "ask",
+    "requires_human_approval": false,
+    "order_value": 4369.0,
+    "lines": [
+      {
+        "query": "Combiflamm",
+        "qty": 50,
+        "sku": "MED017",
+        "brand": "Combiflam",
+        "match_confidence": 0.9,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 50
+      },
+      {
+        "query": "Volini gel",
+        "qty": 10,
+        "sku": "MED018",
+        "brand": "Volini Gel 30g",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 10
+      },
+      {
+        "query": "Electrol",
+        "qty": 20,
+        "sku": "MED019",
+        "brand": "ORS Electral",
+        "match_confidence": 0.77,
+        "match_status": "ask",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null
+      },
+      {
+        "query": "Amlokind 5",
+        "qty": 15,
+        "sku": "MED014",
+        "brand": "Amlokind 5",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 15
+      },
+      {
+        "query": "Digene gel",
+        "qty": 12,
+        "sku": "MED020",
+        "brand": "Digene Gel 200ml",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "held_expiry",
+        "filled": 0
+      }
+    ],
+    "reasons": [
+      "Has an invoice 5 days overdue, under the hold limit.",
+      "Digene gel: Only batch DG25D09 is in stock and it expires in 45 days (rule: at least 90 days).",
+      "'Electrol' matched ORS Electral at 0.77, below the auto-accept threshold; asking the buyer."
+    ],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Apna Chemist,\nAapka order mil gaya hai:\n- Combiflam: 50 patte\n- Volini Gel 30g: 10 patte\n- Amlokind 5: 15 patte\nAapne 'Electrol' likha hai. Kaunsa chahiye: ORS Electral / Alprax 0.25? Bata dijiye, hum order aage badhate hain.\nDigene Gel 200ml: abhi nahi bhej sakte (batch ki expiry paas hai).\nDhanyavaad.",
+    "guard_passed": false
+  }
+]

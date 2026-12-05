@@ -1,0 +1,9 @@
+customer_id,name,city,language,credit_limit,outstanding,max_days_overdue,licence_expiry,licence_no
+C001,Shree Sai Medical,Pune,Hinglish,150000,42000,0,2028-03-31,PUN/20B/2217
+C002,Gajanan Medicals,Nashik,Marathi,100000,18000,0,2027-09-30,NSK/20B/1184
+C003,Om Chemist & Druggist,Mumbai,Hinglish,250000,246000,12,2027-06-30,MUM/20B/9031
+C004,Janseva Pharmacy,Nagpur,Marathi,80000,76000,41,2026-11-30,NGP/20B/0765
+C005,Vardhaman Medical Stores,Aurangabad,Hinglish,120000,30000,0,2028-01-31,AUR/20B/0452
+C006,Samarth Medico,Kolhapur,Marathi,60000,5000,0,2027-12-31,KOP/20B/3340
+C007,Apna Chemist,Thane,Hinglish,200000,95000,5,2027-08-31,THN/20B/5512
+C008,Lifeline Pharma Agency,Mumbai,Hinglish,300000,120000,0,2028-05-31,MUM/20B/7788

@@ -1,0 +1,3 @@
+streamlit>=1.40
+sie-sdk
+python-dotenv>=1.0
