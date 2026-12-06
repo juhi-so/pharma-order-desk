@@ -23,7 +23,7 @@ for a in areas:
 rule_table = "\n".join(table)
 counts = {w: sum(1 for r in rows if r["who"] == w) for w in dict.fromkeys(r["who"] for r in rows)}
 
-doc = f"""# Architecture and rules
+doc = f"""# Parcha: architecture and rules
 
 This agent is a **pipeline with a person at the end of it**, not a free-running chatbot. Models do the parts that
 need models (hearing a voice note, reading handwriting, ranking look-alike names, checking a reply is safe).

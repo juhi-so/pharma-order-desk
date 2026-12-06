@@ -114,7 +114,7 @@ button{{margin-top:18px;padding:8px 14px}} @media print{{button{{display:none}}}
 <div class="box"><div><b>Bill to</b><br>{e(c['name'])}<br>{e(c['city'])}<br>Drug licence {e(c['licence_no'])}</div></div>
 <table><thead><tr><th>#</th><th>Medicine</th><th>ID</th><th>Batch</th><th class=r>Units</th><th class=r>Rate (Rs)</th><th class=r>Amount (Rs)</th></tr></thead>
 <tbody>{body}<tr class="tot"><td colspan=6 class=r>Total at trade price</td><td class=r>{amount:,.2f}</td></tr></tbody></table>
-<p class="m">Trade prices. No tax is added in this demo. Created by the order desk and confirmed by the owner.</p>
+<p class="m">Trade prices. No tax is added in this demo. Created by Parcha and confirmed by the owner.</p>
 <button onclick="window.print()">Print or save as PDF</button></body></html>"""
 
 

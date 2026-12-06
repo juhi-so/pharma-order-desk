@@ -168,12 +168,12 @@
   {
     "order_id": "O05",
     "customer_id": "C002",
-    "decision": "ask",
-    "requires_human_approval": false,
-    "order_value": 520.0,
+    "decision": "accept",
+    "requires_human_approval": true,
+    "order_value": 2000.0,
     "lines": [
       {
-        "query": "डोलो 650",
+        "query": "Dolo 650",
         "qty": 20,
         "sku": "MED001",
         "brand": "Dolo 650",
@@ -185,79 +185,75 @@
         "substitute": null
       },
       {
-        "query": "dha",
-        "qty": 40,
-        "sku": null,
-        "brand": null,
-        "match_confidence": 0.2,
-        "match_status": "no_match",
+        "query": "Pantop 40",
+        "qty": 10,
+        "sku": "MED003",
+        "brand": "Pantop 40",
+        "match_confidence": 1.0,
+        "match_status": "matched",
         "qty_missing": false,
-        "fulfilment": null,
-        "filled": null,
+        "fulfilment": "ok",
+        "filled": 10,
         "substitute": null
       },
       {
-        "query": "paanch",
-        "qty": 65,
-        "sku": "MED004",
-        "brand": "Pan 40",
-        "match_confidence": 0.44,
-        "match_status": "ask",
+        "query": "Cetzine",
+        "qty": 5,
+        "sku": "MED007",
+        "brand": "Cetzine",
+        "match_confidence": 1.0,
+        "match_status": "matched",
         "qty_missing": false,
-        "fulfilment": null,
-        "filled": null,
+        "fulfilment": "ok",
+        "filled": 5,
         "substitute": null
       }
     ],
     "reasons": [
-      "'paanch' matched Pan 40 at 0.44, below the auto-accept threshold; asking the buyer.",
-      "History: Gajanan Medicals has ordered Pan 40 4 times before (last on 2026-12-02).",
-      "'dha' not found in the catalogue (best guess scored 0.2); not guessed."
+      "Read from a voice note: check every quantity against the original before approving."
     ],
     "reply_language": "Marathi",
-    "reply": "नमस्कार Gajanan Medicals,\nतुमचा ऑर्डर मिळाला आहे:\n- Dolo 650: 20 पट्टे\n'dha' आमच्या कॅटलॉगमध्ये सापडले नाही. कृपया बरोबर नाव किंवा फोटो पाठवा.\nधन्यवाद.",
+    "reply": "नमस्कार Gajanan Medicals,\nतुमचा ऑर्डर मिळाला आहे:\n- Dolo 650: 20 पट्टे\n- Pantop 40: 10 पट्टे\n- Cetzine: 5 पट्टे\nमालकांच्या मंजुरीनंतर आम्ही कन्फर्म करू आणि पाठवू.\nधन्यवाद.",
     "guard_passed": true
   },
   {
     "order_id": "O06",
     "customer_id": "C006",
-    "decision": "ask",
-    "requires_human_approval": false,
-    "order_value": 0.0,
+    "decision": "partial",
+    "requires_human_approval": true,
+    "order_value": 3400.0,
     "lines": [
       {
-        "query": "Montalc je",
+        "query": "Montair LC",
         "qty": 20,
         "sku": "MED021",
         "brand": "Montair LC",
-        "match_confidence": 0.49,
-        "match_status": "ask",
+        "match_confidence": 1.0,
+        "match_status": "matched",
         "qty_missing": false,
-        "fulfilment": null,
-        "filled": null,
+        "fulfilment": "partial",
+        "filled": 12,
         "substitute": null
       },
       {
-        "query": "Azitra 500 je",
+        "query": "Azithral 500",
         "qty": 5,
         "sku": "MED006",
         "brand": "Azithral 500",
-        "match_confidence": 0.5,
-        "match_status": "ask",
+        "match_confidence": 1.0,
+        "match_status": "matched",
         "qty_missing": false,
-        "fulfilment": null,
-        "filled": null,
+        "fulfilment": "ok",
+        "filled": 5,
         "substitute": null
       }
     ],
     "reasons": [
-      "'Montalc je' matched Montair LC at 0.49, below the auto-accept threshold; asking the buyer.",
-      "History: Samarth Medico has ordered Montair LC 5 times before (last on 2026-12-01).",
-      "'Azitra 500 je' matched Azithral 500 at 0.5, below the auto-accept threshold; asking the buyer.",
-      "History: Samarth Medico has ordered Azithral 500 4 times before (last on 2026-11-05)."
+      "Read from a voice note: check every quantity against the original before approving.",
+      "Montair LC: Only 12 strips in stock (batch MT26B02); 8 backordered."
     ],
     "reply_language": "Marathi",
-    "reply": "नमस्कार Samarth Medico,\nतुम्ही 'Montalc je' लिहिले आहे. तुम्हाला Montair LC म्हणायचे आहे का? होय किंवा नाही सांगा.\nधन्यवाद.",
+    "reply": "नमस्कार Samarth Medico,\nतुमचा ऑर्डर मिळाला आहे:\n- Montair LC: सध्या 12 पट्टे देऊ शकतो, उरलेले 8 स्टॉक आल्यावर.\n- Azithral 500: 5 पट्टे\nमालकांच्या मंजुरीनंतर आम्ही कन्फर्म करू आणि पाठवू.\nधन्यवाद.",
     "guard_passed": true
   },
   {
@@ -268,11 +264,11 @@
     "order_value": 4369.0,
     "lines": [
       {
-        "query": "Combiflamm",
+        "query": "Combiflam",
         "qty": 50,
         "sku": "MED017",
         "brand": "Combiflam",
-        "match_confidence": 0.9,
+        "match_confidence": 1.0,
         "match_status": "matched",
         "qty_missing": false,
         "fulfilment": "ok",
@@ -580,30 +576,30 @@
     "customer_id": "C005",
     "decision": "ask",
     "requires_human_approval": false,
-    "order_value": 1280.0,
+    "order_value": 3675.0,
     "lines": [
       {
-        "query": "Any 625",
+        "query": "Aug 625",
         "qty": 5,
-        "sku": null,
-        "brand": null,
-        "match_confidence": 0.21,
-        "match_status": "no_match",
+        "sku": "MED005",
+        "brand": "Augmentin 625",
+        "match_confidence": 1.0,
+        "match_status": "matched",
         "qty_missing": false,
-        "fulfilment": null,
-        "filled": null,
+        "fulfilment": "ok",
+        "filled": 5,
         "substitute": null
       },
       {
-        "query": "Azu",
+        "query": "Azee",
         "qty": 10,
-        "sku": "MED005",
-        "brand": "Augmentin 625",
-        "match_confidence": 0.44,
-        "match_status": "ask",
+        "sku": "MED006",
+        "brand": "Azithral 500",
+        "match_confidence": 1.0,
+        "match_status": "matched",
         "qty_missing": false,
-        "fulfilment": null,
-        "filled": null,
+        "fulfilment": "ok",
+        "filled": 10,
         "substitute": null
       },
       {
@@ -619,24 +615,24 @@
         "substitute": null
       },
       {
-        "query": "Celzine",
+        "query": "Cetzine",
         "qty": 15,
         "sku": "MED007",
         "brand": "Cetzine",
-        "match_confidence": 0.73,
-        "match_status": "ask",
+        "match_confidence": 1.0,
+        "match_status": "matched",
         "qty_missing": false,
-        "fulfilment": null,
-        "filled": null,
+        "fulfilment": "ok",
+        "filled": 15,
         "substitute": null
       },
       {
-        "query": "Glyn 48",
+        "query": "Glyco GP",
         "qty": 10,
-        "sku": null,
-        "brand": null,
-        "match_confidence": 0.18,
-        "match_status": "no_match",
+        "sku": "MED011",
+        "brand": "Glycomet GP 2",
+        "match_confidence": 0.71,
+        "match_status": "ask",
         "qty_missing": false,
         "fulfilment": null,
         "filled": null,
@@ -644,14 +640,10 @@
       }
     ],
     "reasons": [
-      "'Azu' matched Augmentin 625 at 0.44, below the auto-accept threshold; asking the buyer.",
-      "History: Vardhaman Medical Stores has ordered Augmentin 625 5 times before (last on 2026-11-30).",
-      "'Celzine' matched Cetzine at 0.73, below the auto-accept threshold; asking the buyer.",
-      "'Any 625' not found in the catalogue (best guess scored 0.21); not guessed.",
-      "'Glyn 48' not found in the catalogue (best guess scored 0.18); not guessed."
+      "'Glyco GP' matched Glycomet GP 2 at 0.71, below the auto-accept threshold; asking the buyer."
     ],
     "reply_language": "Hinglish",
-    "reply": "Namaste Vardhaman Medical Stores,\nAapka order mil gaya hai:\n- Pantop 40: 10 patte\n'Any 625' hamare catalogue mein nahi mila. Kya aap sahi naam ya photo bhej sakte hain?\nDhanyavaad.",
+    "reply": "Namaste Vardhaman Medical Stores,\nAapka order mil gaya hai:\n- Augmentin 625: 5 patte\n- Azithral 500: 10 patte\n- Pantop 40: 10 patte\n- Cetzine: 15 patte\nAapne 'Glyco GP' likha hai. Kaunsa chahiye: Glycomet GP 2 / Glycomet 500 SR? Bata dijiye, hum order aage badhate hain.\nDhanyavaad.",
     "guard_passed": true
   },
   {

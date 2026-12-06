@@ -20,8 +20,23 @@ ACCEPT = 0.85       # same as the medicine matcher
 ASK_ABOVE = 0.50    # below this the name was not heard at all
 GAP = 0.10          # top two chemists closer than this -> ask
 
-GENERIC = {"medical", "medicals", "stores", "store", "pharma", "pharmacy", "chemist", "druggist", "agency",
-           "and", "medico", "drug", "house", "distributors"}
+# "Store", "Medical", "Medicals", "Pharmacy", "Chemist" ... are the same thing in a shop's name: people say
+# any of them, or none. They are never what tells two chemists apart.
+GENERIC = {"medical", "medicals", "stores", "store", "pharma", "pharmacy", "chemist", "chemists", "druggist",
+           "druggists", "agency", "and", "medico", "medicos", "drug", "drugs", "house", "distributors",
+           "distributor", "medicine", "medicines", "shop", "shoppe", "centre", "center", "enterprises", "traders",
+           "mart", "wholesale", "farmasi", "pharmasi", "kemist", "kemisht", "medikal", "medikals", "stor", "stors"}
+_GENERIC_SKEL = {skeleton(norm(g)) for g in GENERIC if g != "and" and len(g) > 2} | {"mdkl", "mdkls", "str", "strs"}
+
+
+def _is_generic(tok):
+    t = norm(_clean(tok))
+    if not t:
+        return False
+    if t in GENERIC or t.rstrip("s") in GENERIC:
+        return True
+    # a Devanagari spelling ("मेडिकल्स", "स्टोअर्स") is compared by its consonants
+    return bool(re.search(r"[ऀ-ॿ]", tok)) and skeleton(t) in _GENERIC_SKEL
 
 # words people say around the name ("ye order ... ka hai", "... kadun aala aahe")
 CUES = {"in", "at", "for", "yeh", "ye", "ya", "yah", "this", "is", "order", "orders", "ka", "ki", "ke", "se", "aaya", "aya", "aaye",
@@ -47,17 +62,34 @@ def _clean(tok):
     return tok.strip(_PUNCT)
 
 
+def _collapse(words):
+    """Replace every run of generic words ("medical stores", "chemist & druggist") with one marker 'gen'."""
+    out = []
+    for w in words:
+        if _is_generic(w):
+            if not out or out[-1] != "gen":
+                out.append("gen")
+        else:
+            out.append(w)
+    return out
+
+
 def _forms(name):
-    """The ways a chemist's name can be said: the full name, or the front of it ("Om Chemist", "Gajanan").
-    A form that is a single short word ("Om") is never used on its own, it would match too much."""
-    toks = [t for t in re.sub(r"\s+", " ", norm(name).replace("&", " ")).strip().split()]
-    first_distinct = next((i for i, t in enumerate(toks) if t not in GENERIC), 0)
+    """The ways a chemist's name can be said: the full name, the front of it ("Om Chemist", "Gajanan"), with
+    any generic word ("Store", "Medicals", "Pharmacy") standing for the same 'gen' marker. Returns
+    [(form, cap)]: a short name on its own ("Om") can only reach 'ask', never an automatic match."""
+    toks = _collapse(re.sub(r"\s+", " ", norm(name).replace("&", " ")).strip().split())
     forms = []
-    for k in range(len(toks), first_distinct, -1):
-        f = " ".join(toks[:k])
-        if len(toks[:k]) > 1 or len(f) >= 4:
-            forms.append(f)
-    return forms or [" ".join(toks)]
+    for k in range(len(toks), 0, -1):
+        part = toks[:k]
+        if part[0] == "gen":
+            continue
+        f = " ".join(part)
+        if len(part) > 1 or len(f) >= 4:
+            forms.append((f, 1.0))
+        elif k == 1:
+            forms.append((f, 0.7))
+    return forms or [(" ".join(toks), 1.0)]
 
 
 def _score(heard, form):
@@ -81,36 +113,50 @@ def _is_quantity_word(tok):
 
 def _best_span(tokens, norm_tokens, forms):
     """Best (score, start, end) for any form over windows of the transcript."""
+    # collapse runs of generic words into one 'gen' token, remembering where they were in the transcript
+    ctoks = []  # (text, first original index, last original index + 1)
+    for i, t in enumerate(norm_tokens):
+        if _is_generic(tokens[i]):
+            if ctoks and ctoks[-1][0] == "gen" and ctoks[-1][2] == i:
+                ctoks[-1] = ("gen", ctoks[-1][1], i + 1)
+            else:
+                ctoks.append(("gen", i, i + 1))
+        else:
+            ctoks.append((t, i, i + 1))
     best = (0.0, 0, 0)
-    n = len(tokens)
-    for form in forms:
+    n = len(ctoks)
+    for form, cap in forms:
         size = len(form.split())
         for w in range(max(1, size - 1), size + 2):
             for i in range(0, n - w + 1):
-                heard = " ".join(norm_tokens[i:i + w]).strip()
-                if not heard or re.search(r"\d", heard):
+                win = ctoks[i:i + w]
+                heard = " ".join(c[0] for c in win).strip()
+                lo, hi = win[0][1], win[-1][2]
+                if not heard or re.search(r"\d", heard) or all(c[0] == "gen" for c in win):
                     continue
                 # a quantity word or a unit is never part of a chemist's name ("three" is not "Shree")
-                if any(_is_quantity_word(t) for t in tokens[i:i + w]):
+                if any(_is_quantity_word(t) for t in tokens[lo:hi]):
                     continue
-                s = _score(heard, form)
                 # a window that is just a filler word never counts
-                if all(t in CUES for t in tokens[i:i + w]):
+                if all(t in CUES for t in tokens[lo:hi]):
                     continue
-                if s > best[0] or (s == best[0] and s > 0 and w > best[2] - best[1]):
-                    best = (s, i, i + w)
+                s = min(_score(heard, form), cap)
+                if s > best[0] or (s == best[0] and s > 0 and hi - lo > best[2] - best[1]):
+                    best = (s, lo, hi)
     return best
 
 
 def _strip_cues(tokens, start, end):
     """Drop the name and the little words next to it; return the rest of the transcript."""
     lo, hi = start, end
-    gone = CUES | GENERIC | {"&"}
+    def gone(tok):
+        t = _clean(tok).lower()
+        return t in CUES or t == "&" or _is_generic(tok)
     for _ in range(4):
-        if lo > 0 and _clean(tokens[lo - 1]).lower() in gone:
+        if lo > 0 and gone(tokens[lo - 1]):
             lo -= 1
     for _ in range(6):
-        if hi < len(tokens) and _clean(tokens[hi]).lower() in gone:
+        if hi < len(tokens) and gone(tokens[hi]):
             hi += 1
     rest = tokens[:lo] + tokens[hi:]
     text = " ".join(rest).strip()

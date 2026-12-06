@@ -3,11 +3,11 @@
 - **Action:** Extracts the order lines, matches each to a catalogue item with a confidence score, checks stock, shelf life, licence, credit limit and overdue invoices, then accepts, part-fills, holds or asks the chemist. The owner gets a plain English checklist (exact medicine name, ID, units, store) and presses Confirm; the agent then schedules the delivery and raises the invoice, and drafts a guarded reply in the chemist's language. Anything that commits money waits for that click (an optional Autopilot, off by default, can skip it for trusted chemists' clean orders). Every order produces JSON.
 - **Proof:** A demo of five cases across text, voice and photo in Hinglish and Marathi, including a messy match, a case where the agent asks instead of guessing, and a case held by a rule (see [DEMO.md](DEMO.md)). Labelled sample orders and an evaluation script are in `data/orders/` and `scripts/evaluate.py`.
 
-# Pharma Order Desk Agent
+# Parcha: the pharma order desk agent
 
 Superlinked has permission to republish this project as an example.
 
-Built for Infer-a-thon with Superlinked, Track 1: Agentic Businesses in India. The app is for the distributor's owner and staff. An order arrives however it arrives (typed or forwarded text, a voice note, a photo of a chit, or the owner speaking it to the agent). The agent reads it, works out what was ordered, applies the owner's rules, and shows a clean English checklist to confirm. Confirmed orders go on to delivery scheduling, invoicing and payment tracking.
+*Parcha* is the handwritten chit a chemist sends with an order; this agent turns every chit, voice note and photo into a clean order. Built for Infer-a-thon with Superlinked, Track 1: Agentic Businesses in India. The app is for the distributor's owner and staff. An order arrives however it arrives (typed or forwarded text, a voice note, a photo of a chit, or the owner speaking it to the agent). The agent reads it, works out what was ordered, applies the owner's rules, and shows a clean English checklist to confirm. Confirmed orders go on to delivery scheduling, invoicing and payment tracking.
 
 Design and the full rulebook: [ARCHITECTURE.md](ARCHITECTURE.md).
 
@@ -101,6 +101,7 @@ python scripts/test_overview.py        # business overview and sample history
 python scripts/test_orders.py          # order book: checklist, edits, confirm, holds, autopilot, cancel
 python scripts/stress_test.py          # 400 messy synthetic orders, ~1,000 lines
 python scripts/test_permutations.py    # ~17,000 ways of phrasing an order (English, Hinglish, Marathi)
+python scripts/demo_setup.py           # reset and load demo data before recording
 python scripts/digest.py               # the owner's summary
 ```
 
@@ -119,7 +120,21 @@ Live through SIE (full run on 6 Dec 2026 with the current code, 13 orders): deci
 - **All data is synthetic.** The chemists, licences, prices, stock and purchase history are made up for the demo.
 - **Replacement rules are simplified.** Same generic, strength and schedule; never Schedule H1 or X. A real distributor needs its own composition data.
 - **Payments are records, not transfers.** The agent records what the owner confirms and drafts reminders; it does not connect to UPI or a bank, and does not send messages. Stock is not reserved when an order is approved.
-- **No live WhatsApp connection yet.** Orders are pasted, uploaded or spoken into the app. The next step is the WhatsApp Business Cloud API in front of the same pipeline.
+- **No live WhatsApp connection yet.** Orders are pasted, uploaded or spoken into the app. See Future scope below, including a policy point to check first.
+
+## Future scope
+
+- **Forward from WhatsApp.** The owner long-presses a chemist's message, voice note or photo and shares it to the agent
+  (a web app can register as a share target on Android), choosing the chemist by saying the name. It lands in the same
+  checklist with the same Confirm button. Nothing new is needed on the decision side: the reader, matcher, rules and
+  approval gate are channel-agnostic.
+- **A WhatsApp number for the agent.** Technically this is the WhatsApp Business Platform (Cloud API): a webhook for
+  incoming text, voice notes and photos, media download into the same Whisper and OCR calls, reply buttons for
+  Confirm / Reject, and a rule that only the owner's registered number can confirm. The catch is policy: WhatsApp's
+  business policies list pharmaceuticals as prohibited, so a distributor would need to check this with Meta or a
+  Business Solution Provider before building on it. A Telegram bot or the share-target route above does not have that problem.
+- Roles and logins (owner, staff, delivery), purchase orders to manufacturers, order lifecycle (packed, shipped, delivered)
+  and notifications.
 
 ## Layout
 

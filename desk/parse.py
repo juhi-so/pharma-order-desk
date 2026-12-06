@@ -38,7 +38,7 @@ _EN_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fourty": 40, "fifty": 50, 
             "eighty": 80, "ninety": 90}
 _EN = {**_EN_UNITS, **_EN_TEENS, **_EN_TENS, "hundred": 100}
 
-UNIT_WORDS = (r"patte|patta|pattey|pattay|strips?|pkts?|packets?|packs?|box(?:es)?|bottles?|tubes?|sachets?|vials?|"
+UNIT_WORDS = (r"patte|patta|pattey|pattay|strips?|stripes?|trips?|tips?|pkts?|packets?|packs?|box(?:es)?|bottles?|tubes?|sachets?|vials?|"
               r"nos|pcs|pc|pieces?|units?|"
               r"पट्टे|पट्टा|पत्ते|पत्ता|पट्ट्या|स्ट्रिप|स्ट्रीप|पॅकेट|पैकेट|पाकीट|बॉक्स|डबे|डब्बे|बाटली|बाटल्या|नग")
 UNITS = rf"(?:{UNIT_WORDS})"
@@ -46,7 +46,8 @@ _UNIT_RE = re.compile(rf"^(?:{UNIT_WORDS})$", re.I)
 _UNIT_AHEAD = re.compile(rf"\s*-?\s*{UNITS}(?!{_W})", re.I)
 SPLIT = re.compile(r"\s*(?:,|;|\n|\s\+\s|\s&\s|\baur\b|\bani\b|\band\b|\bplus\b|\balso\b|\.\s+|"
                    r"(?<=\s)(?:और|आणि|आनी|यानी|अणि)(?=\s))\s*", re.I)
-FILLERS = {"je", "jo", "ke", "ka", "ki", "che", "chi", "cha", "chya", "wala", "wale", "wali", "vala", "chahiye",
+FILLERS = {"je", "jo", "mein", "me", "main", "ko", "jahiye", "jahie", "jahiye", "chahiya", "chahiye", "में", "मे", "को",
+           "जहिए", "चाहीए", "चाहिये", "चाहीये", "ke", "ka", "ki", "che", "chi", "cha", "chya", "wala", "wale", "wali", "vala", "chahiye",
            "chahie", "chahiyo", "hava", "hawa", "aahet", "ahe", "bhej", "bhejo", "bhejna", "bhejiye", "bhejdo",
            "dena", "de", "do", "pathva", "pathav", "pathvaa", "bhaiya", "dada", "sir", "bhai", "urgent", "urgently",
            "kal", "subah", "tak", "udya", "sakali", "please", "pls", "plz", "patte", "strip", "strips",
@@ -331,6 +332,12 @@ def _read_piece(seg):
         if name and int(core[-1][0]) > 0 and re.search(r"[A-Za-zऀ-ॿ]", name):
             return [dict(text=seg, name=name, qty=int(core[-1][0]))]
 
+    # Last resort: a medicine word and a number that do not fit any pattern ("Pantop 40 ke 40 tipz"): keep
+    # the line with no quantity so the desk asks, instead of silently dropping what was said.
+    if any(t[1] == "NUM" for t in toks) and _has_name(toks) and not any(t[1] == "UNIT" for t in toks):
+        name = _name_from(toks)
+        if name and re.search(r"[A-Za-z\u0900-\u097F]", name) and len(name) > 2:
+            return [dict(text=seg, name=name, qty=None)]
     # The quantity was not heard or read ("दापत्ते", "d5"): keep the line and ask.
     cut = next((i for i, t in enumerate(toks) if t[1] == "UNIT"), None)
     if cut is None:

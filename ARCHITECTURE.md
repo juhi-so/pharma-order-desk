@@ -1,4 +1,4 @@
-# Architecture and rules
+# Parcha: architecture and rules
 
 This agent is a **pipeline with a person at the end of it**, not a free-running chatbot. Models do the parts that
 need models (hearing a voice note, reading handwriting, ranking look-alike names, checking a reply is safe).

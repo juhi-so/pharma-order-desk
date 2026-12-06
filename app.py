@@ -17,14 +17,14 @@ from desk.dialog import Conversation
 from desk.sie_io import SIE, policy_check
 from desk.voice_cmd import build_order, listen
 
-st.set_page_config(page_title="Pharma Order Desk", page_icon="💊", layout="wide")
+st.set_page_config(page_title="Parcha", page_icon="💊", layout="wide")
 
 d = get_data()
 sie = SIE()
 BADGE = {"accept": "🟢 Accept", "partial": "🟡 Partly fill", "ask": "🔵 Ask the buyer",
          "hold": "🔴 Hold (rule)", "needs_approval": "🟠 Priority review"}
 
-st.title("💊 Pharma Order Desk")
+st.title("💊 Parcha: pharma order desk")
 st.caption("WhatsApp orders in Hinglish and Marathi → structured, credit-checked, ready for the owner to approve.")
 with st.sidebar:
     st.subheader("Models")

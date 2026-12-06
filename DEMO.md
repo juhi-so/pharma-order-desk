@@ -2,19 +2,19 @@
 
 Five cases, three input formats (text, voice, photo), two languages (Hinglish, Marathi). The first four lines of the README are the pitch; this is what to show.
 
-Before recording: `python scripts/generate_data.py`, set `SIE_API_KEY` in `.env`, start the app (`run_app.bat` or `npm run dev`). The header should say **SIE live**.
+Before recording: stop the app, run `python scripts/demo_setup.py` (empties the order book, forgets learned short forms, loads 12 confirmed orders, invoices, delivery slots and 4 payments so every page has data), set `SIE_API_KEY` in `.env`, then start the app (`run_app.bat` or `npm run dev`). The header should say **SIE live**. Paste-ready inputs for every case, with what you should see, are in [data/demo/DEMO_INPUTS.md](data/demo/DEMO_INPUTS.md).
 
 Use the web app. The pages are **Add an order**, **Orders**, **Deliveries** and **Payments & dues**.
 
 ## Opening (20 seconds)
 
-"A pharma distributor gets over a hundred orders a day on WhatsApp, as text, voice notes and photos of handwritten chits. Someone retypes each one and checks credit from memory. This agent does the reading, matching and rule checks, shows the owner a clean English checklist, and the owner confirms with one click. Anything that commits money waits for that click."
+"A pharma distributor gets over a hundred orders a day on WhatsApp, as text, voice notes and photos of handwritten chits. Someone retypes each one and checks credit from memory. This is Parcha, named after the chit chemists send. It does the reading, matching and rule checks, shows the owner a clean English checklist, and the owner confirms with one click. Anything that commits money waits for that click."
 
 ## Case 1: Messy match, photo, Hinglish (O13, Vardhaman Medical Stores)
 
 On **Add an order** choose **Photo**, pick the store, upload the chit: *Aug 625, Azee, Panto 40, Cetzine, Glyco GP*.
 
-Press **Read the order**. The checklist pop-up shows the matched lines with exact name, ID and units, and confidence next to each. "Azee" is Azithral 500, "Aug 625" is Augmentin 625, "Panto 40" is Pantop 40 at 0.89. Point at the confidence column and at the reasons.
+Press **Read the order**. The checklist pop-up shows the matched lines with exact name, ID and units, and confidence next to each. "Azee" is Azithral 500, "Aug 625" is Augmentin 625, "Panto 40" is Pantop 40, each with its confidence. "Glyco GP" is only 0.71 to Glycomet GP 2, so the agent asks the owner to pick it instead of putting it in the order. Point at the confidence column and at the reasons.
 
 Say: "These are the chemist's own short forms. It matched them, and it shows how sure it is."
 

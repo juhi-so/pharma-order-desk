@@ -27,7 +27,7 @@ from desk.replies import payment_thanks, reminder
 from desk.sie_io import SIE, policy_check
 from desk.voice_cmd import build_order, listen
 
-app = FastAPI(title="Pharma Order Desk API")
+app = FastAPI(title="Parcha API")
 d = get_data()
 sie = SIE()
 

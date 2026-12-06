@@ -107,6 +107,27 @@ tbl = "<table><tr><td>Telma</td><td>40 - 40 strip</td></tr><tr><td>Augmentin</td
 got = [(p["name"], p["qty"]) for p in parse_lines(tbl)]
 check("photo table: strength stays in the name", got == [("Telma 40", 40), ("Augmentin 625", 25), ("Pantop 40", 50)], got)
 
+# ---- Hindi words mixed in, and the speech model writing "strips" as "tips"
+got = [(p["name"], p["qty"]) for p in parse_lines("में, ORS की 40 packet, Pantop 40 ke 40 tips जहिए")]
+check("Hindi/English mix with 'tips' for strips", got == [("ORS", 40), ("Pantop 40", 40)], got)
+got = [(p["name"], p["qty"]) for p in parse_lines("Pantop 40 ke 40 tipz")]
+check("an unreadable unit keeps the line and asks (qty None), never drops it", got and got[0][1] is None, got)
+
+# ---- Store, Medical, Medicals, Pharmacy ... are the same thing in a shop's name; the bare name works too
+from desk.voice_cmd import parse_command as _pc  # noqa: E402
+for said, cid in [("Gajanan Store have ordered 5 ORS packets", "C002"), ("Gajanan Medical ordered 5 ORS packets", "C002"),
+                  ("Gajanan Medicals ordered 5 ORS packets", "C002"), ("Gajanan ordered 5 ORS packets", "C002"),
+                  ("Gajanan Pharmacy 5 ORS packets", "C002"), ("गजानन स्टोअर्स ने ऑर्डर दिला", "C002"),
+                  ("Samarth Store 5 ORS packets", "C006"), ("Samarth 5 ORS packets", "C006"),
+                  ("Janseva Medical 5 ORS packets", "C004"), ("Vardhaman Pharmacy 5 ORS packets", "C005"),
+                  ("Om Medical 5 ORS packets", "C003"), ("Om Store 5 ORS packets", "C003")]:
+    h = _pc(said, C)
+    check(f"store heard: '{said}'", h["status"] == "matched" and h["customer"]["customer_id"] == cid, h["status"])
+h = _pc("Store 5 ORS packets", C)
+check("a generic word alone is no chemist", h["status"] == "none", h["status"])
+h = _pc("Om ordered 5 ORS packets", C)
+check("a very short bare name only asks, never auto-matches", h["status"] == "ask", h["status"])
+
 # ---- the speech model repeating itself is caught and collapsed
 from desk.sie_io import looping, collapse_repeats  # noqa: E402
 loop = "Dada Dolo 64, " + ", ".join(["Pantop 40"] * 40)
@@ -121,6 +142,11 @@ for q, sku in [("Pentop", "MED003"), ("Panto 40", "MED003"), ("ORS", "MED019"), 
                ("Telmisartan", "MED013"), ("Combi flam", "MED017"), ("Cetrizine", "MED007"), ("Ranitidine", "MED016")]:
     m = _match(q, _cat, _gd()["rules"]["match"])
     check(f"short form '{q}' -> {sku}", m["status"] == "matched" and m["sku"] == sku, m)
+
+# ---- handwritten short forms: the right product comes first as a suggestion, never as an automatic match
+for q, sku in [("Amy 625", "MED005"), ("Any 625", "MED005"), ("Azu", "MED006"), ("Celien", "MED007")]:
+    m = _match(q, _cat, _gd()["rules"]["match"])
+    check(f"handwriting '{q}' -> suggests {sku}, asks", m["status"] == "ask" and m["alternatives"][0]["sku"] == sku, m)
 
 print(f"\n{ok} passed, {bad} failed")
 sys.exit(1 if bad else 0)

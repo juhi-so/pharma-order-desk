@@ -58,6 +58,46 @@ def _score(q, cand, devanagari):
     return s
 
 
+def _short_form_scores(q, catalogue, exclude=None):
+    """Handwriting and speech shorten and garble names: "Azu" for Azithral, "Celien" for Cetirizine,
+    "Amy 625" for Augmentin 625. A score for how well a short, rough name fits the START of a brand, its
+    generic name or a nickname, plus a hint from a strength number that only one product has.
+    It only ever lifts a candidate into the 'ask' band (capped at 0.7): the owner sees "did you mean" and
+    confirms. It can never produce an automatic match."""
+    words = q.split()
+    w = next((t for t in words if t.isalpha()), "")
+    if len(w) < 2:
+        return {}
+    nq = _nums(q)
+    out = {}
+    for sku, med in catalogue.items():
+        if exclude and sku in exclude:
+            continue
+        bnums = _nums(norm(med["brand"]))
+        names = [norm(med["brand"]).split()[0:1], norm(med["generic"]).split()[0:1]]
+        names += [norm(a).split()[0:1] for a in med["alias_list"]]
+        best = 0.0
+        for nm in names:
+            cw = nm[0] if nm else ""
+            if len(cw) < 2 or not cw.isalpha() or w[0] != cw[0]:
+                continue
+            pre = 0
+            while pre < min(len(w), len(cw)) and w[pre] == cw[pre]:
+                pre += 1
+            r = max(SequenceMatcher(None, w, cw[:len(w)]).ratio(), SequenceMatcher(None, w, cw[:len(w) + 1]).ratio())
+            sc = 0.6 * r + 0.1 + (0.1 if pre >= 2 else 0.0)
+            best = max(best, sc)
+        shared = nq & bnums
+        if shared and w[0] == norm(med["brand"])[0]:
+            unique = sum(1 for m in catalogue.values() if shared & _nums(norm(m["brand"]))) == 1
+            best = max(best, 0.68 if unique else 0.55)   # same first letter and the strength that only this product has
+        elif nq and bnums and best:
+            best -= 0.15                                  # a different strength is a reason to rank it lower
+        if best >= 0.5:
+            out[sku] = min(best, 0.7)
+    return out
+
+
 def match(query, catalogue, thresholds, sie=None, learned=None, exclude=None):
     """Return dict(query, sku, brand, confidence, status, alternatives, via)."""
     dev = bool(DEV.search(query))
@@ -81,6 +121,10 @@ def match(query, catalogue, thresholds, sie=None, learned=None, exclude=None):
         best_cand[sku] = c_best
         scored.append((s, sku))
     scored.sort(reverse=True)
+    if not dev and scored[0][0] < thresholds["auto_accept_confidence"]:
+        lift = _short_form_scores(q, catalogue, exclude)
+        if lift:
+            scored = sorted([(max(sc, lift.get(k, 0.0)), k) for sc, k in scored], reverse=True)
     top = [(s, k) for s, k in scored[:3]]
     best_s, best_sku = top[0]
     fuzzy_best = best_s

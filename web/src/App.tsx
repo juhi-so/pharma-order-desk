@@ -88,8 +88,8 @@ export default function App() {
         <div className="brand">
           <div className="brand-logo"><Pill size={20} /></div>
           <div>
-            <div className="brand-name">Pharma Order Desk</div>
-            <div className="brand-sub">Orders in, deliveries and payments out</div>
+            <div className="brand-name">Parcha</div>
+            <div className="brand-sub">Pharma order desk · orders in, money out</div>
           </div>
         </div>
 
