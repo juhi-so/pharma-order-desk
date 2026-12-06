@@ -58,7 +58,7 @@ def _score(q, cand, devanagari):
     return s
 
 
-def match(query, catalogue, thresholds, sie=None, learned=None):
+def match(query, catalogue, thresholds, sie=None, learned=None, exclude=None):
     """Return dict(query, sku, brand, confidence, status, alternatives, via)."""
     dev = bool(DEV.search(query))
     q = norm(query)
@@ -66,15 +66,19 @@ def match(query, catalogue, thresholds, sie=None, learned=None):
         sku = learned[q]
         return dict(query=query, sku=sku, brand=catalogue[sku]["brand"], confidence=1.0, status="matched",
                     via="learned short form",
-                    alternatives=[dict(sku=sku, brand=catalogue[sku]["brand"], score=1.0)])
-    scored = []
+                    alternatives=[dict(sku=sku, brand=catalogue[sku]["brand"], score=1.0)],
+                    plausible=[dict(sku=sku, brand=catalogue[sku]["brand"], score=1.0)])
+    scored, best_cand = [], {}
     for sku, med in catalogue.items():
+        if exclude and sku in exclude:  # the buyer said "no, not that one"
+            continue
         cands = [norm(med["brand"]), norm(med["generic"])] + [norm(a) for a in med["alias_list"]]
         # A nickname followed by the medicine's own strength is the same thing: "azee 500".
         num = re.findall(r"\d+(?:\.\d+)?", med["brand"])
         if num:
             cands += [f"{norm(a)} {num[0]}" for a in med["alias_list"] if not re.search(r"\d", a)]
-        s = max(_score(q, c, dev) for c in cands if c)
+        s, c_best = max((_score(q, c, dev), c) for c in cands if c)
+        best_cand[sku] = c_best
         scored.append((s, sku))
     scored.sort(reverse=True)
     top = [(s, k) for s, k in scored[:3]]
@@ -84,24 +88,40 @@ def match(query, catalogue, thresholds, sie=None, learned=None):
 
     # Optional: let SIE's reranker break ties in the uncertain band.
     lo, hi = thresholds["no_match_below"], thresholds["auto_accept_confidence"]
-    if sie is not None and sie.live and lo <= best_s < hi:
-        labels = [f"{catalogue[k]['brand']} {catalogue[k]['generic']} {catalogue[k]['strength']}" for _, k in top]
+    plaus = [t for t in top if t[0] >= lo]
+    if sie is not None and sie.live and lo <= best_s < hi and len(plaus) >= 2:
+        # Only plausible candidates are reranked, so a poor guess can never be promoted to the top.
+        labels = [f"{catalogue[k]['brand']} {catalogue[k]['generic']} {catalogue[k]['strength']}" for _, k in plaus]
         rr = sie.rerank(query, labels)
         if rr:
-            order = sorted(range(len(top)), key=lambda i: rr[i], reverse=True)
-            top = [top[i] for i in order]
+            order = sorted(range(len(plaus)), key=lambda i: rr[i], reverse=True)
+            top = [plaus[i] for i in order] + [t for t in top if t[0] < lo]
             best_sku = top[0][1]
             best_s = fuzzy_best  # the reranker orders candidates; it must not lower the confidence
             via = "fuzzy+rerank"
 
     status = "matched" if best_s >= hi else ("ask" if best_s >= lo else "no_match")
 
+    # A near-match is not the same brand. Two things a similarity score cannot see:
+    #  1. the first word has to agree ("Montek LC" is not "Montair LC", though the rest is identical);
+    #  2. a variant letter the buyer left out ("Glycomet 500" is not "Glycomet 500 SR").
+    # Either way the agent asks. An exact name, alias or learned short form is exempt.
+    if status == "matched" and not dev and best_s < 0.99 and q.split():
+        qt, bt = q.split(), best_cand[best_sku].split()
+        qf, bf = qt[0], bt[0]
+        first_ok = (qf == bf or (min(len(qf), len(bf)) >= 4 and (bf.startswith(qf) or qf.startswith(bf)))
+                    or SequenceMatcher(None, qf, bf).ratio() >= 0.8)
+        left_out = [t for t in bt[1:] if t.isalpha() and t not in qt]
+        if not first_ok or (len(qt) >= 2 and left_out and set(qt) <= set(bt)):
+            status = "ask"
+            best_s = min(best_s, 0.7)
+
     # Prefix clash: "pan 40" is also the start of "pantop 40".
     first = q.split()[0] if q.split() else ""
     clash = None
     if status == "matched" and len(first) >= 3:
         for sku, med in catalogue.items():
-            if sku == best_sku:
+            if sku == best_sku or (exclude and sku in exclude):
                 continue
             bf = norm(med["brand"]).split()[0]
             if bf != first and bf.startswith(first) and (_nums(q) & _nums(med["brand"]) or not _nums(q)):
@@ -112,9 +132,14 @@ def match(query, catalogue, thresholds, sie=None, learned=None):
         top = [(best_s, best_sku), (best_s, clash)] + [t for t in top if t[1] not in (best_sku, clash)]
         best_s = min(best_s, 0.5)
 
+    alts = [dict(sku=k, brand=catalogue[k]["brand"], score=round(s, 2)) for s, k in top]
+    # What may be shown to a buyer or owner as "did you mean": plausible candidates only, never filler.
+    plausible = [a for a in alts if a["score"] >= lo or a["sku"] == best_sku]
+    if status == "no_match":
+        plausible = []
     return dict(
         query=query, sku=best_sku if status != "no_match" else None,
         brand=catalogue[best_sku]["brand"] if status != "no_match" else None,
         confidence=round(best_s, 2), status=status, via=via,
-        alternatives=[dict(sku=k, brand=catalogue[k]["brand"], score=round(s, 2)) for s, k in top],
+        alternatives=alts, plausible=plausible,
     )

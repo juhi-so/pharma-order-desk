@@ -1,0 +1,41 @@
+{
+  "orders": 400,
+  "seed": 7,
+  "lines": 958,
+  "wrong_accepts": 0,
+  "by_kind": {
+    "exact": {
+      "lines": 230,
+      "accepted_correct": 222,
+      "safe_asked": 8
+    },
+    "spacing": {
+      "lines": 120,
+      "safe_asked": 6,
+      "accepted_correct": 114
+    },
+    "typo": {
+      "lines": 210,
+      "accepted_correct": 159,
+      "safe_asked": 51
+    },
+    "truncated": {
+      "lines": 132,
+      "accepted_correct": 32,
+      "safe_asked": 100
+    },
+    "no_strength": {
+      "lines": 80,
+      "accepted_correct": 73,
+      "safe_asked": 7
+    },
+    "unknown": {
+      "lines": 86,
+      "safe_asked": 86
+    },
+    "no_qty": {
+      "lines": 100,
+      "safe_asked": 100
+    }
+  }
+}

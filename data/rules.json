@@ -14,5 +14,60 @@
     "ask_below_confidence": 0.85,
     "no_match_below": 0.4
   },
-  "approval": "Any order that commits credit goes to a human approval queue."
+  "approval": "Any order that commits credit goes to a human approval queue.",
+  "payment": {
+    "credit_days": 30
+  },
+  "delivery": {
+    "cutoff_hour": 14,
+    "lead_days": 1,
+    "default_days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+    ],
+    "routes": {
+      "Mumbai": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "Thane": [
+        "Mon",
+        "Tue",
+        "Wed",
+        "Thu",
+        "Fri",
+        "Sat"
+      ],
+      "Pune": [
+        "Mon",
+        "Wed",
+        "Fri"
+      ],
+      "Nashik": [
+        "Tue",
+        "Fri"
+      ],
+      "Nagpur": [
+        "Wed",
+        "Sat"
+      ],
+      "Aurangabad": [
+        "Tue",
+        "Thu",
+        "Sat"
+      ],
+      "Kolhapur": [
+        "Mon",
+        "Thu"
+      ]
+    }
+  }
 }

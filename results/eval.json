@@ -1,5 +1,266 @@
 [
   {
+    "order_id": "O01",
+    "customer_id": "C001",
+    "decision": "accept",
+    "requires_human_approval": true,
+    "order_value": 1475.0,
+    "lines": [
+      {
+        "query": "Dolo 650",
+        "qty": 20,
+        "sku": "MED001",
+        "brand": "Dolo 650",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 20,
+        "substitute": null
+      },
+      {
+        "query": "Cetzine",
+        "qty": 10,
+        "sku": "MED007",
+        "brand": "Cetzine",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 10,
+        "substitute": null
+      },
+      {
+        "query": "Becosules",
+        "qty": 15,
+        "sku": "MED010",
+        "brand": "Becosules",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 15,
+        "substitute": null
+      }
+    ],
+    "reasons": [],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Shree Sai Medical,\nAapka order mil gaya hai:\n- Dolo 650: 20 patte\n- Cetzine: 10 patte\n- Becosules: 15 patte\nOwner ki approval ke baad hum confirm karenge aur dispatch karenge.\nDhanyavaad.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O02",
+    "customer_id": "C008",
+    "decision": "ask",
+    "requires_human_approval": false,
+    "order_value": 1092.0,
+    "lines": [
+      {
+        "query": "Pan 40",
+        "qty": 10,
+        "sku": "MED004",
+        "brand": "Pan 40",
+        "match_confidence": 0.5,
+        "match_status": "ask",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      },
+      {
+        "query": "Shelcal",
+        "qty": 12,
+        "sku": "MED009",
+        "brand": "Shelcal 500",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 12,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "'Pan 40' matched Pan 40 at 0.5, below the auto-accept threshold; asking the buyer.",
+      "History: Lifeline Pharma Agency has ordered Pantop 40 4 times before (last on 2026-11-24)."
+    ],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Lifeline Pharma Agency,\nAapka order mil gaya hai:\n- Shelcal 500: 12 patte\nAapne 'Pan 40' likha hai. Kaunsa chahiye: Pan 40 / Pantop 40? Bata dijiye, hum order aage badhate hain.\nDhanyavaad.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O03",
+    "customer_id": "C005",
+    "decision": "accept",
+    "requires_human_approval": true,
+    "order_value": 2860.0,
+    "lines": [
+      {
+        "query": "Glycomet GP",
+        "qty": 20,
+        "sku": "MED011",
+        "brand": "Glycomet GP 2",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 20,
+        "substitute": null
+      },
+      {
+        "query": "Telma 40",
+        "qty": 10,
+        "sku": "MED013",
+        "brand": "Telma 40",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 10,
+        "substitute": null
+      }
+    ],
+    "reasons": [],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Vardhaman Medical Stores,\nAapka order mil gaya hai:\n- Glycomet GP 2: 20 patte\n- Telma 40: 10 patte\nOwner ki approval ke baad hum confirm karenge aur dispatch karenge.\nDhanyavaad.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O04",
+    "customer_id": "C003",
+    "decision": "hold",
+    "requires_human_approval": false,
+    "order_value": 7090.0,
+    "lines": [
+      {
+        "query": "Augmentin 625",
+        "qty": 30,
+        "sku": "MED005",
+        "brand": "Augmentin 625",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 30,
+        "substitute": null
+      },
+      {
+        "query": "Azithral 500",
+        "qty": 20,
+        "sku": "MED006",
+        "brand": "Azithral 500",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 20,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "Outstanding 246000 + this order 7090 is above the credit limit 250000.",
+      "Has an invoice 12 days overdue, under the hold limit."
+    ],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Om Chemist & Druggist,\nAapka order abhi hold par hai. Kripya purana payment clear karke humse baat kijiye.\nDhanyavaad.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O05",
+    "customer_id": "C002",
+    "decision": "ask",
+    "requires_human_approval": false,
+    "order_value": 520.0,
+    "lines": [
+      {
+        "query": "डोलो 650",
+        "qty": 20,
+        "sku": "MED001",
+        "brand": "Dolo 650",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 20,
+        "substitute": null
+      },
+      {
+        "query": "dha",
+        "qty": 40,
+        "sku": null,
+        "brand": null,
+        "match_confidence": 0.2,
+        "match_status": "no_match",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      },
+      {
+        "query": "paanch",
+        "qty": 65,
+        "sku": "MED004",
+        "brand": "Pan 40",
+        "match_confidence": 0.44,
+        "match_status": "ask",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "'paanch' matched Pan 40 at 0.44, below the auto-accept threshold; asking the buyer.",
+      "History: Gajanan Medicals has ordered Pan 40 4 times before (last on 2026-12-02).",
+      "'dha' not found in the catalogue (best guess scored 0.2); not guessed."
+    ],
+    "reply_language": "Marathi",
+    "reply": "नमस्कार Gajanan Medicals,\nतुमचा ऑर्डर मिळाला आहे:\n- Dolo 650: 20 पट्टे\n'dha' आमच्या कॅटलॉगमध्ये सापडले नाही. कृपया बरोबर नाव किंवा फोटो पाठवा.\nधन्यवाद.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O06",
+    "customer_id": "C006",
+    "decision": "ask",
+    "requires_human_approval": false,
+    "order_value": 0.0,
+    "lines": [
+      {
+        "query": "Montalc je",
+        "qty": 20,
+        "sku": "MED021",
+        "brand": "Montair LC",
+        "match_confidence": 0.49,
+        "match_status": "ask",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      },
+      {
+        "query": "Azitra 500 je",
+        "qty": 5,
+        "sku": "MED006",
+        "brand": "Azithral 500",
+        "match_confidence": 0.5,
+        "match_status": "ask",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "'Montalc je' matched Montair LC at 0.49, below the auto-accept threshold; asking the buyer.",
+      "History: Samarth Medico has ordered Montair LC 5 times before (last on 2026-12-01).",
+      "'Azitra 500 je' matched Azithral 500 at 0.5, below the auto-accept threshold; asking the buyer.",
+      "History: Samarth Medico has ordered Azithral 500 4 times before (last on 2026-11-05)."
+    ],
+    "reply_language": "Marathi",
+    "reply": "नमस्कार Samarth Medico,\nतुम्ही 'Montalc je' लिहिले आहे. तुम्हाला Montair LC म्हणायचे आहे का? होय किंवा नाही सांगा.\nधन्यवाद.",
+    "guard_passed": true
+  },
+  {
     "order_id": "O07",
     "customer_id": "C007",
     "decision": "ask",
@@ -15,7 +276,8 @@
         "match_status": "matched",
         "qty_missing": false,
         "fulfilment": "ok",
-        "filled": 50
+        "filled": 50,
+        "substitute": null
       },
       {
         "query": "Volini gel",
@@ -26,7 +288,8 @@
         "match_status": "matched",
         "qty_missing": false,
         "fulfilment": "ok",
-        "filled": 10
+        "filled": 10,
+        "substitute": null
       },
       {
         "query": "Electrol",
@@ -37,7 +300,8 @@
         "match_status": "ask",
         "qty_missing": false,
         "fulfilment": null,
-        "filled": null
+        "filled": null,
+        "substitute": null
       },
       {
         "query": "Amlokind 5",
@@ -48,7 +312,8 @@
         "match_status": "matched",
         "qty_missing": false,
         "fulfilment": "ok",
-        "filled": 15
+        "filled": 15,
+        "substitute": null
       },
       {
         "query": "Digene gel",
@@ -59,16 +324,399 @@
         "match_status": "matched",
         "qty_missing": false,
         "fulfilment": "held_expiry",
-        "filled": 0
+        "filled": 0,
+        "substitute": {
+          "sku": "MED026",
+          "brand": "Gelusil MPS 200ml",
+          "answer": null
+        }
       }
     ],
     "reasons": [
       "Has an invoice 5 days overdue, under the hold limit.",
       "Digene gel: Only batch DG25D09 is in stock and it expires in 45 days (rule: at least 90 days).",
-      "'Electrol' matched ORS Electral at 0.77, below the auto-accept threshold; asking the buyer."
+      "'Electrol' matched ORS Electral at 0.77, below the auto-accept threshold; asking the buyer.",
+      "History: Apna Chemist has ordered ORS Electral 4 times before (last on 2026-11-29).",
+      "Digene Gel 200ml cannot ship. Offered Gelusil MPS 200ml instead (Aluminium Hydroxide+Magnesium Hydroxide+Simethicone syrup, same schedule). Needs the buyer's yes and the owner's approval; never substituted silently."
     ],
     "reply_language": "Hinglish",
-    "reply": "Namaste Apna Chemist,\nAapka order mil gaya hai:\n- Combiflam: 50 patte\n- Volini Gel 30g: 10 patte\n- Amlokind 5: 15 patte\nAapne 'Electrol' likha hai. Kaunsa chahiye: ORS Electral / Alprax 0.25? Bata dijiye, hum order aage badhate hain.\nDigene Gel 200ml: abhi nahi bhej sakte (batch ki expiry paas hai).\nDhanyavaad.",
-    "guard_passed": false
+    "reply": "Namaste Apna Chemist,\nAapka order mil gaya hai:\n- Combiflam: 50 patte\n- Volini Gel 30g: 10 patte\n- Amlokind 5: 15 patte\nAapne 'Electrol' likha hai. Kya aapka matlab ORS Electral hai? Haan ya nahi bata dijiye.\nDhanyavaad.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O08",
+    "customer_id": "C004",
+    "decision": "hold",
+    "requires_human_approval": false,
+    "order_value": 920.0,
+    "lines": [
+      {
+        "query": "Alprax 0.25",
+        "qty": 10,
+        "sku": "MED022",
+        "brand": "Alprax 0.25",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 10,
+        "substitute": null
+      },
+      {
+        "query": "Rantac 150",
+        "qty": 20,
+        "sku": "MED016",
+        "brand": "Rantac 150",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 20,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "Drug licence NGP/20B/0765 expired on 2026-11-30. Order includes a Schedule H1 drug.",
+      "Has an invoice 41 days overdue (rule: hold above 30 days)."
+    ],
+    "reply_language": "Marathi",
+    "reply": "नमस्कार Janseva Pharmacy,\nतुमच्या ड्रग लायसन्सची मुदत संपलेली दिसते. नूतनीकरण केलेल्या लायसन्सची प्रत पाठवा, त्यानंतर ऑर्डर पुढे नेऊ.\nधन्यवाद.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O09",
+    "customer_id": "C001",
+    "decision": "partial",
+    "requires_human_approval": true,
+    "order_value": 260.0,
+    "lines": [
+      {
+        "query": "Zinetac 150",
+        "qty": 10,
+        "sku": null,
+        "brand": null,
+        "match_confidence": 0.38,
+        "match_status": "no_match",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      },
+      {
+        "query": "Dolo 650",
+        "qty": 10,
+        "sku": "MED001",
+        "brand": "Dolo 650",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 10,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "'Zinetac 150' not found in the catalogue (best guess scored 0.38); not guessed."
+    ],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Shree Sai Medical,\nAapka order mil gaya hai:\n- Dolo 650: 10 patte\n'Zinetac 150' hamare catalogue mein nahi mila. Kya aap sahi naam ya photo bhej sakte hain?\nOwner ki approval ke baad hum confirm karenge aur dispatch karenge.\nDhanyavaad.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O10",
+    "customer_id": "C008",
+    "decision": "needs_approval",
+    "requires_human_approval": true,
+    "order_value": 19395.0,
+    "lines": [
+      {
+        "query": "Telma 40",
+        "qty": 40,
+        "sku": "MED013",
+        "brand": "Telma 40",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 40,
+        "substitute": null
+      },
+      {
+        "query": "Augmentin 625",
+        "qty": 25,
+        "sku": "MED005",
+        "brand": "Augmentin 625",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 25,
+        "substitute": null
+      },
+      {
+        "query": "Pantop 40",
+        "qty": 50,
+        "sku": "MED003",
+        "brand": "Pantop 40",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 50,
+        "substitute": null
+      },
+      {
+        "query": "Allegra 120",
+        "qty": 20,
+        "sku": "MED008",
+        "brand": "Allegra 120",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 20,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "High value order (19395), above 15000: owner approval flagged as priority.",
+      "Read from a photo: check every quantity against the original before approving."
+    ],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Lifeline Pharma Agency,\nAapka order mil gaya hai:\n- Telma 40: 40 patte\n- Augmentin 625: 25 patte\n- Pantop 40: 50 patte\n- Allegra 120: 20 patte\nOwner ki approval ke baad hum confirm karenge aur dispatch karenge.\nDhanyavaad.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O11",
+    "customer_id": "C005",
+    "decision": "accept",
+    "requires_human_approval": true,
+    "order_value": 2730.0,
+    "lines": [
+      {
+        "query": "Azee 500",
+        "qty": 5,
+        "sku": "MED006",
+        "brand": "Azithral 500",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 5,
+        "substitute": null
+      },
+      {
+        "query": "Aug 625",
+        "qty": 10,
+        "sku": "MED005",
+        "brand": "Augmentin 625",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 10,
+        "substitute": null
+      },
+      {
+        "query": "Dolo",
+        "qty": 20,
+        "sku": "MED001",
+        "brand": "Dolo 650",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 20,
+        "substitute": null
+      }
+    ],
+    "reasons": [],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Vardhaman Medical Stores,\nAapka order mil gaya hai:\n- Azithral 500: 5 patte\n- Augmentin 625: 10 patte\n- Dolo 650: 20 patte\nOwner ki approval ke baad hum confirm karenge aur dispatch karenge.\nDhanyavaad.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O12",
+    "customer_id": "C002",
+    "decision": "ask",
+    "requires_human_approval": false,
+    "order_value": 77.5,
+    "lines": [
+      {
+        "query": "Pan",
+        "qty": 10,
+        "sku": "MED004",
+        "brand": "Pan 40",
+        "match_confidence": 0.5,
+        "match_status": "ask",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      },
+      {
+        "query": "Crocin",
+        "qty": 5,
+        "sku": "MED002",
+        "brand": "Crocin Advance",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 5,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "'Pan' matched Pan 40 at 0.5, below the auto-accept threshold; asking the buyer.",
+      "History: Gajanan Medicals has ordered Pan 40 4 times before (last on 2026-12-02)."
+    ],
+    "reply_language": "Marathi",
+    "reply": "नमस्कार Gajanan Medicals,\nतुमचा ऑर्डर मिळाला आहे:\n- Crocin Advance: 5 पट्टे\nतुम्ही 'Pan' लिहिले आहे. कोणते हवे: Pan 40 / Pantop 40? कृपया सांगा, मग ऑर्डर पुढे नेतो.\nधन्यवाद.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O13",
+    "customer_id": "C005",
+    "decision": "ask",
+    "requires_human_approval": false,
+    "order_value": 1280.0,
+    "lines": [
+      {
+        "query": "Any 625",
+        "qty": 5,
+        "sku": null,
+        "brand": null,
+        "match_confidence": 0.21,
+        "match_status": "no_match",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      },
+      {
+        "query": "Azu",
+        "qty": 10,
+        "sku": "MED005",
+        "brand": "Augmentin 625",
+        "match_confidence": 0.44,
+        "match_status": "ask",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      },
+      {
+        "query": "Panto 40",
+        "qty": 10,
+        "sku": "MED003",
+        "brand": "Pantop 40",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 10,
+        "substitute": null
+      },
+      {
+        "query": "Celzine",
+        "qty": 15,
+        "sku": "MED007",
+        "brand": "Cetzine",
+        "match_confidence": 0.73,
+        "match_status": "ask",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      },
+      {
+        "query": "Glyn 48",
+        "qty": 10,
+        "sku": null,
+        "brand": null,
+        "match_confidence": 0.18,
+        "match_status": "no_match",
+        "qty_missing": false,
+        "fulfilment": null,
+        "filled": null,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "'Azu' matched Augmentin 625 at 0.44, below the auto-accept threshold; asking the buyer.",
+      "History: Vardhaman Medical Stores has ordered Augmentin 625 5 times before (last on 2026-11-30).",
+      "'Celzine' matched Cetzine at 0.73, below the auto-accept threshold; asking the buyer.",
+      "'Any 625' not found in the catalogue (best guess scored 0.21); not guessed.",
+      "'Glyn 48' not found in the catalogue (best guess scored 0.18); not guessed."
+    ],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Vardhaman Medical Stores,\nAapka order mil gaya hai:\n- Pantop 40: 10 patte\n'Any 625' hamare catalogue mein nahi mila. Kya aap sahi naam ya photo bhej sakte hain?\nDhanyavaad.",
+    "guard_passed": true
+  },
+  {
+    "order_id": "O15",
+    "customer_id": "C007",
+    "decision": "ask",
+    "requires_human_approval": false,
+    "order_value": 3107.0,
+    "lines": [
+      {
+        "query": "Amlokind 5",
+        "qty": 15,
+        "sku": "MED014",
+        "brand": "Amlokind 5",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 15,
+        "substitute": null
+      },
+      {
+        "query": "Combiflam",
+        "qty": 50,
+        "sku": "MED017",
+        "brand": "Combiflam",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 50,
+        "substitute": null
+      },
+      {
+        "query": "ORS Electral",
+        "qty": 10,
+        "sku": "MED019",
+        "brand": "ORS Electral",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "ok",
+        "filled": 10,
+        "substitute": null
+      },
+      {
+        "query": "Digene Gel 200ml",
+        "qty": 6,
+        "sku": "MED020",
+        "brand": "Digene Gel 200ml",
+        "match_confidence": 1.0,
+        "match_status": "matched",
+        "qty_missing": false,
+        "fulfilment": "held_expiry",
+        "filled": 0,
+        "substitute": null
+      }
+    ],
+    "reasons": [
+      "Has an invoice 5 days overdue, under the hold limit.",
+      "Digene Gel 200ml: Only batch DG25D09 is in stock and it expires in 45 days (rule: at least 90 days).",
+      "The buyer asked for 'same as last time'. Showing the 4 lines of the order from 2026-11-29 and asking first: history is never repeated unconfirmed."
+    ],
+    "reply_language": "Hinglish",
+    "reply": "Namaste Apna Chemist,\nPichli baar (2026-11-29) aapne yeh mangaya tha: Amlokind 5 x 15, Combiflam x 50, ORS Electral x 10, Digene Gel 200ml x 6. Kya wahi bhej dein? Haan ya nahi bata dijiye.\nDhanyavaad.",
+    "guard_passed": true
   }
 ]

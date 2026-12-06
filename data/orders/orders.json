@@ -139,12 +139,12 @@
     "chit": [
       "Combiflam 50",
       "Volini gel 10",
-      "Electral 20",
+      "Electrol 20",
       "Amlokind 5  -  15",
       "Digene gel 12"
     ],
     "expected": {
-      "decision": "partial",
+      "decision": "ask",
       "lines": [
         [
           "MED017",
@@ -155,10 +155,6 @@
           10
         ],
         [
-          "MED019",
-          20
-        ],
-        [
           "MED014",
           15
         ],
@@ -167,7 +163,7 @@
           12
         ]
       ],
-      "note": "Handwritten chit. Digene batch expires in 45 days, below the 90 day rule: that line is held, rest accepted."
+      "note": "Handwritten chit. 'Electrol' is close to ORS Electral but not exact: the agent asks instead of guessing. Digene batch expires in 45 days, below the 90 day rule: that line is held. The rest is read correctly."
     }
   },
   {
@@ -317,6 +313,35 @@
         ]
       ],
       "note": "Handwritten shorthand chit. Four short forms resolve from the alias list; 'Glyco GP' is not a known short form, so the agent asks. Once the owner confirms it means Glycomet GP 2, that chemist's short form is remembered."
+    }
+  },
+  {
+    "order_id": "O15",
+    "customer_id": "C007",
+    "channel": "text",
+    "language": "Hinglish",
+    "raw": "Pichli baar jaisa hi bhej do",
+    "expected": {
+      "decision": "ask",
+      "lines": [
+        [
+          "MED017",
+          50
+        ],
+        [
+          "MED020",
+          6
+        ],
+        [
+          "MED019",
+          10
+        ],
+        [
+          "MED014",
+          15
+        ]
+      ],
+      "note": "'Same as last time': the agent shows the last order from history and asks before repeating it."
     }
   }
 ]

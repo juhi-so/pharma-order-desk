@@ -8,6 +8,12 @@ import json
 import sys
 from pathlib import Path
 
+import os
+import tempfile
+
+# Score on a clean slate: orders you approved and payments you recorded in the app must not change the result.
+os.environ.setdefault("DESK_DB_PATH", str(Path(tempfile.mkdtemp()) / "eval.db"))
+os.environ.setdefault("DESK_LEARNED_PATH", str(Path(tempfile.mkdtemp()) / "learned.json"))
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from desk.agent import get_data, process, public_json  # noqa: E402
 from desk.sie_io import SIE  # noqa: E402

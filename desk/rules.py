@@ -54,3 +54,28 @@ def order_checks(customer, lines, catalogue, rules):
         notes.append(f"High value order ({value:.0f}), above {credit['needs_approval_if_order_value_gt']}: "
                      "owner approval flagged as priority.")
     return blocks, notes, value
+
+
+def find_substitute(sku, qty, stock, catalogue, rules):
+    """Another brand the buyer may accept when this one cannot ship.
+
+    Strict on purpose: same salt(s), same strength, same schedule, never a controlled (H1/X) drug,
+    and the replacement must itself pass the stock and shelf-life rules. The agent only OFFERS it:
+    the buyer has to say yes and the owner has to approve."""
+    orig = catalogue[sku]
+    if orig["schedule"] in ("H1", "X"):
+        return None
+    best = None
+    for s2, med in catalogue.items():
+        if (s2 == sku or med["generic"].lower() != orig["generic"].lower()
+                or med["strength"].lower() != orig["strength"].lower() or med["schedule"] != orig["schedule"]):
+            continue
+        a = allocate(s2, qty, stock, catalogue, rules)
+        if a["status"] not in ("ok", "partial"):
+            continue
+        rank = (a["status"] == "ok", -abs(med["ptr"] - orig["ptr"]))
+        if best is None or rank > best[0]:
+            best = (rank, dict(sku=s2, brand=med["brand"], generic=med["generic"], strength=med["strength"],
+                               pack=med["pack"], pack_differs=med["pack"] != orig["pack"], ptr=med["ptr"],
+                               allocation=a))
+    return best[1] if best else None

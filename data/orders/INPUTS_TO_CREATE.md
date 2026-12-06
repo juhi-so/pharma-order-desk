@@ -15,7 +15,7 @@ Roman: Montair LC che vees patte have aahet, ani Azithral 500 che paach patte.
 Write on paper, one per line:
 - Combiflam 50
 - Volini gel 10
-- Electral 20
+- Electrol 20
 - Amlokind 5  -  15
 - Digene gel 12
 
