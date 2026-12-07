@@ -133,7 +133,7 @@ export default function NewOrder({ meta, onChange, toast, onOpen }: {
             <div className="form">
               {chemistPicker(customerId, setCustomerId)}
               <label>{src === "voice" ? "Upload the voice note (m4a, mp3, wav, ogg)" : "Upload the photo of the order chit (jpg, png)"}
-                <input type="file" accept={src === "voice" ? "audio/*" : "image/*"} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
+                <input type="file" accept={src === "voice" ? ".m4a,.mp3,.wav,.ogg,.mp4,audio/*" : ".jpg,.jpeg,.png,image/*"} onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
               </label>
               {src === "voice" && (
                 <button className={`btn ${rec ? "danger" : ""}`} type="button" onClick={() => toggleMic(true)}>

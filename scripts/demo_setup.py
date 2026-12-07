@@ -8,8 +8,10 @@ What it does
   1. Clears the order book, invoices, payments, approvals and the trust counters.
   2. Forgets the short forms learned so far (so "Electrol" is asked about again on camera).
   3. Loads demo data so the Orders, Invoices, Deliveries, Payments and Overview pages are not empty:
-     - a dozen confirmed typed orders across five chemists (raised through the real confirm path, so the
-       invoices, delivery slots and balances are real),
+     - a dozen confirmed typed orders across five chemists, plus voice and photo orders (raised through the
+       real confirm path, so the invoices, delivery slots and balances are real),
+     - orders left in every other state: asking, part-fill, not in catalogue, high value, credit hold,
+       licence hold, rejected and cancelled,
      - four payments from chemists,
      - Shree Sai Medical has 5 clean confirmations in a row, so Autopilot can be shown in one step.
   It does NOT touch the chemists used in the five demo cases in a way that changes their outcome:
@@ -86,6 +88,50 @@ for who, text in SEED:
     except Exception as e:  # never stop the demo setup for one order
         print(f"  skipped: {who}: {text} ({e})")
 print(f"Loaded {made} confirmed orders with invoices and delivery slots.")
+
+# voice and photo orders, already read (the text is what the speech or OCR model returned)
+CHANNELS = [
+    ("Gajanan", "voice", "Pantop 40 ke 8 patte aur Cetzine 6 patte", "spoken command (transcribed (sie))", "spoken command"),
+    ("Vardhaman", "photo", "Telma 40 - 9\nDolo 650 - 14", "OCR (sie)", ""),
+    ("Samarth", "voice", "Dolo 650 ke 12 patte aur Becosules 9 patte", "transcribed (sie)", ""),
+]
+for who, ch, text, src, label in CHANNELS:
+    try:
+        oid = orders.create(cid_of(who), ch, pre_read=(text, src), sie=SIE_OFFLINE, source_label=label)
+        v = orders.view(oid)
+        if not v["open_count"] and not v["hold"]["active"] and any(x["ships"] for x in v["lines"]):
+            orders.confirm(oid, sie=SIE_OFFLINE, who="owner")
+            made += 1
+    except Exception as e:
+        print(f"  skipped: {who} {ch} ({e})")
+
+# orders left in every other state, so the Orders page shows the whole workflow
+OPEN = [
+    ("Apna", "Electrol 12 patte, Combiflam 30 patte, Amlokind 5 ke 8 patte"),        # asks: Electrol
+    ("Samarth", "Montair LC 15 patte, Becosules 10 patte"),                           # part-fill: low stock
+    ("Shree Sai", "Zinetac 150 ke 10 patte aur Cetzine 7 patte"),                     # not in catalogue
+    ("Lifeline", "Telma 40 ke 60 patte, Augmentin 625 ke 45 patte, Pantop 40 ke 40 patte"),  # high value
+    ("Om Chemist", "Telma 40 ke 35 patte, Pantop 40 ke 20 patte"),                    # credit hold
+    ("Janseva", "Rantac 150 ke 15 patte"),                                            # licence / overdue hold
+]
+for who, text in OPEN:
+    try:
+        orders.create(cid_of(who), "text", raw=text, sie=SIE_OFFLINE, source_label="demo data")
+    except Exception as e:
+        print(f"  skipped: {who}: {text} ({e})")
+
+# one rejected and one cancelled order
+try:
+    oid = orders.create(cid_of("Apna"), "text", raw="Crocin Advance ke 18 patte", sie=SIE_OFFLINE, source_label="demo data")
+    orders.reject(oid, "owner")
+except Exception as e:
+    print(f"  reject skipped ({e})")
+try:
+    oid = orders.create(cid_of("Gajanan"), "text", raw="Telma 40 ke 5 patte, Dolo 650 ke 9 patte", sie=SIE_OFFLINE, source_label="demo data")
+    orders.confirm(oid, sie=SIE_OFFLINE, who="owner")
+    orders.cancel(oid, "owner")
+except Exception as e:
+    print(f"  cancel skipped ({e})")
 
 # a few payments so Payments & dues has history
 today = date.today()
